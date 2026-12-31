@@ -32,15 +32,13 @@ BOARD_DTB_OFFSET := 0x01f00000
 
 BOARD_KERNEL_CMDLINE := console=null earlycon=null video=vfb:640x400,bpp=32,memsize=3072000 product.version=PD2170_A_12.0.12.4.W10 fingerprint.abbr=12/SP1A.210812.003 region_ver=W10 product.solution=QCOM bootconfig buildvariant=user
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
-BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
-TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
-BOARD_INCLUDE_RECOVERY_DTBO := true
-BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_INCLUDE_RECOVERY_DTBO := false
+BOARD_INCLUDE_DTB_IN_BOOTIMG := false
 BOARD_USES_RECOVERY_AS_BOOT := false
 
 # Partition sizes (verified from live fastboot getvar all)
