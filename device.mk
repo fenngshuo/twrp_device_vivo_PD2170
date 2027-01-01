@@ -20,4 +20,5 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/root/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc \
     $(LOCAL_PATH)/recovery/root/init.recovery.usb.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.usb.rc \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/recovery/root/system/bin,$(TARGET_COPY_OUT_RECOVERY)/root/system/bin) \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/recovery/root/system/lib64,$(TARGET_COPY_OUT_RECOVERY)/root/system/lib64) \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/recovery/root/vendor,$(TARGET_COPY_OUT_RECOVERY)/root/vendor)

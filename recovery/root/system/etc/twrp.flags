@@ -9,9 +9,9 @@
 /cache          ext4     /dev/block/bootdevice/by-name/cache                              flags=display="Cache";backup=1;wipeingui
 /persist        ext4     /dev/block/bootdevice/by-name/persist                            flags=display="Persist";backup=1
 /persist_image  emmc     /dev/block/bootdevice/by-name/persist                            flags=display="Persist (Image)";backup=1;flashimg=1
-/modemst1       emmc     /dev/block/bootdevice/by-name/modemst1                           flags=display="ModemST1";backup=1;subpartitionof=/efs1
-/modemst2       emmc     /dev/block/bootdevice/by-name/modemst2                           flags=display="ModemST2";backup=1;subpartitionof=/efs1
-/fsg            emmc     /dev/block/bootdevice/by-name/fsg                                flags=display="FSG";backup=1;subpartitionof=/efs1
-/fsc            emmc     /dev/block/bootdevice/by-name/fsc                                flags=display="FSC";backup=1;subpartitionof=/efs1
+/modemst1       emmc     /dev/block/bootdevice/by-name/modemst1                           flags=display="EFS (ModemST1)";backup=1
+/modemst2       emmc     /dev/block/bootdevice/by-name/modemst2                           flags=display="ModemST2";backup=1;subpartitionof=/modemst1
+/fsg            emmc     /dev/block/bootdevice/by-name/fsg                                flags=display="FSG";backup=1;subpartitionof=/modemst1
+/fsc            emmc     /dev/block/bootdevice/by-name/fsc                                flags=display="FSC";backup=1;subpartitionof=/modemst1
 /firmware       vfat     /dev/block/bootdevice/by-name/modem                              flags=display="Modem";mounttodecrypt
 /usb_otg        auto     /dev/block/sdg1                            /dev/block/sdg        flags=display="USB-OTG";storage;wipeingui;removable
