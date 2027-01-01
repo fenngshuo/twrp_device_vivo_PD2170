@@ -21,8 +21,9 @@ TARGET_BOOTLOADER_BOARD_NAME := taro
 TARGET_NO_BOOTLOADER := true
 TARGET_USES_UEFI := true
 
-# Boot Header v4 / Prebuilt GKI 5.10.66 kernel
+# Boot Header v4 / Prebuilt GKI 5.10.66 kernel (LZ4 legacy ramdisk matches stock)
 BOARD_BOOT_HEADER_VERSION := 4
+BOARD_RAMDISK_USE_LZ4 := true
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_OFFSET := 0x00008000
@@ -96,10 +97,9 @@ TW_INCLUDE_CRYPTO_FBE := true
 TW_INCLUDE_FBE_METADATA_DECRYPT := true
 TW_USE_FSCRYPT_POLICY := 2
 
-# USB / Logcat
+# USB / Logcat (use TWRP default USB init so ADB works immediately)
 TARGET_RECOVERY_DEVICE_MODULES += libandroidicu
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
-TW_EXCLUDE_DEFAULT_USB_INIT := true
 TWRP_INCLUDE_LOGCAT := true
 TARGET_USES_LOGD := true
 
