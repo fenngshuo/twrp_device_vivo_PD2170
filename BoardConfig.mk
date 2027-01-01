@@ -30,7 +30,8 @@ BOARD_KERNEL_OFFSET := 0x00008000
 BOARD_RAMDISK_OFFSET := 0x01000000
 BOARD_KERNEL_TAGS_OFFSET := 0x00000100
 
-BOARD_KERNEL_CMDLINE := console=null earlycon=null video=vfb:640x400,bpp=32,memsize=3072000 product.version=PD2170_A_12.0.12.4.W10 fingerprint.abbr=12/SP1A.210812.003 region_ver=W10 product.solution=QCOM bootconfig buildvariant=user
+# Stock recovery.img uses empty cmdline (vendor_boot supplies cmdline/bootconfig)
+BOARD_KERNEL_CMDLINE :=
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
@@ -78,7 +79,7 @@ TW_OVERRIDE_SYSTEM_PROPS := \
 
 # TWRP Configuration
 TW_THEME := portrait_hdpi
-TW_SCREEN_BLANK_ON_BOOT := true
+TW_SCREEN_BLANK_ON_BOOT := false
 TW_DEVICE_VERSION := PD2170_12.0.12.4
 TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel0-backlight/brightness"
 TW_MAX_BRIGHTNESS := 2047
@@ -89,13 +90,11 @@ TW_INCLUDE_FASTBOOTD := true
 TW_INCLUDE_RESETPROP := true
 TW_INCLUDE_REPACKTOOLS := true
 TW_EXTRA_LANGUAGES := true
-TW_NO_SCREEN_BLANK := false
+TW_NO_SCREEN_BLANK := true
 
-# Encryption (FBE v2 + wrappedkey_v0 from live fstab.qcom)
-TW_INCLUDE_CRYPTO := true
-TW_INCLUDE_CRYPTO_FBE := true
-TW_INCLUDE_FBE_METADATA_DECRYPT := true
-TW_USE_FSCRYPT_POLICY := 2
+# Temporarily disable FBE decrypt for first clean UI/ADB/touch bring-up
+TW_INCLUDE_CRYPTO := false
+TW_INCLUDE_CRYPTO_FBE := false
 
 # USB / Logcat (use TWRP default USB init so ADB works immediately)
 TARGET_RECOVERY_DEVICE_MODULES += libandroidicu

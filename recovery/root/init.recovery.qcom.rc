@@ -1,36 +1,21 @@
+on early-init
+    write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
+
 on init
     write /sys/class/backlight/panel0-backlight/brightness 800
     setprop sys.usb.configfs 1
+
+on property:ro.boot.usbcontroller=*
+    setprop sys.usb.controller ${ro.boot.usbcontroller}
+    wait /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode
+    write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode peripheral
+    wait /sys/class/udc/${ro.boot.usbcontroller} 1
 
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
 
-on boot
-    # Load display & touch dependencies in topological order (from /vendor_dlkm/lib/modules/modules.dep)
-    insmod /vendor/lib/modules/panel_event_notifier.ko
-    insmod /vendor/lib/modules/msm_ext_display.ko
-    insmod /vendor/lib/modules/qcom_glink.ko
-    insmod /vendor/lib/modules/qcom_glink_smem.ko
-    insmod /vendor/lib/modules/qcom_smd.ko
-    insmod /vendor/lib/modules/rproc_qcom_common.ko
-    insmod /vendor/lib/modules/qmi_helpers.ko
-    insmod /vendor/lib/modules/pdr_interface.ko
-    insmod /vendor/lib/modules/pmic_glink.ko
-    insmod /vendor/lib/modules/ucsi_glink-driver.ko
-    insmod /vendor/lib/modules/ssusb-redriver-nb7vpq904m.ko
-    insmod /vendor/lib/modules/dwc3-msm.ko
-    insmod /vendor/lib/modules/max20328-i2c.ko
-    insmod /vendor/lib/modules/msm-mmrm.ko
+on early-boot
     insmod /vendor/lib/modules/vivo_mb.ko
     insmod /vendor/lib/modules/sensors_class.ko
-    insmod /vendor/lib/modules/gh_irq_lend.ko
-    insmod /vendor/lib/modules/gh_mem_notifier.ko
-    insmod /vendor/lib/modules/altmode-glink.ko
-    insmod /vendor/lib/modules/qseecom-mod.ko
-    insmod /vendor/lib/modules/hdcp_qseecom.ko
-    insmod /vendor/lib/modules/msm_drm.ko
-    insmod /vendor/lib/modules/synaptics_dsx.ko
     insmod /vendor/lib/modules/vivo_ts.ko
-    insmod /vendor/lib/modules/fp_dispatch_event.ko
-    setprop sys.usb.config adb
