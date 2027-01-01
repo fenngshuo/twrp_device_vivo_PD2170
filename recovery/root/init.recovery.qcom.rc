@@ -1,15 +1,13 @@
+import /init.recovery.usb.rc
+import /init.recovery.qcom_decrypt.rc
+
 on early-init
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
 
 on init
     write /sys/class/backlight/panel0-backlight/brightness 800
-    setprop sys.usb.configfs 1
-
-on property:ro.boot.usbcontroller=*
-    setprop sys.usb.controller ${ro.boot.usbcontroller}
-    wait /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode
-    write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode peripheral
-    wait /sys/class/udc/${ro.boot.usbcontroller} 1
+    setprop prepdecrypt.setpatch true
+    setprop prepdecrypt.loglevel 2
 
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}

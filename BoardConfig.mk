@@ -93,13 +93,17 @@ TW_INCLUDE_REPACKTOOLS := true
 TW_EXTRA_LANGUAGES := true
 TW_NO_SCREEN_BLANK := true
 
-# Temporarily disable FBE decrypt for first clean UI/ADB/touch bring-up
-TW_INCLUDE_CRYPTO := false
-TW_INCLUDE_CRYPTO_FBE := false
+# Encryption (FBE v2 + wrappedkey_v0 via qcom_decrypt + qcom_decrypt_fbe)
+BOARD_USES_QCOM_FBE_DECRYPTION := true
+TW_INCLUDE_CRYPTO := true
+TW_INCLUDE_CRYPTO_FBE := true
+TW_INCLUDE_FBE_METADATA_DECRYPT := true
+TW_USE_FSCRYPT_POLICY := 2
 
-# USB / Logcat (use TWRP default USB init so ADB works immediately)
+# USB ConfigFS (custom SM8450 init.recovery.usb.rc) & Logcat
 TARGET_RECOVERY_DEVICE_MODULES += libandroidicu
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
+TW_EXCLUDE_DEFAULT_USB_INIT := true
 TWRP_INCLUDE_LOGCAT := true
 TARGET_USES_LOGD := true
 
