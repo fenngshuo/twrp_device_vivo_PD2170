@@ -92,6 +92,7 @@ TW_INCLUDE_RESETPROP := true
 TW_INCLUDE_REPACKTOOLS := true
 TW_EXTRA_LANGUAGES := true
 TW_NO_SCREEN_BLANK := true
+TW_NO_HAPTICS := true
 
 # Temporarily disable FBE decrypt for first clean UI/ADB/touch bring-up
 TW_INCLUDE_CRYPTO := false
