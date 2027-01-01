@@ -79,6 +79,7 @@ TW_OVERRIDE_SYSTEM_PROPS := \
 
 # TWRP Configuration
 TW_THEME := portrait_hdpi
+TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TW_SCREEN_BLANK_ON_BOOT := false
 TW_DEVICE_VERSION := PD2170_12.0.12.4
 TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel0-backlight/brightness"
